@@ -22,9 +22,56 @@
 
     let currentChapterId = null, modalMode = null, quizAnswered = {};
 
+    /* ===== Authentication ===== */
+    const AUTH_KEY = 'canva_tutorial_auth';
+    const VALID_USER = 'admin';
+    const VALID_PASS = '2810';
+
+    function checkAuth() {
+        return sessionStorage.getItem(AUTH_KEY) === 'authenticated';
+    }
+
+    function setupLogin() {
+        const loginScreen = $('loginScreen');
+        const loginForm = $('loginForm');
+        const loginError = $('loginError');
+        const loginUser = $('loginUser');
+
+        if (checkAuth()) {
+            loginScreen.classList.add('hidden');
+            init();
+            return;
+        }
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = $('loginUser').value.trim();
+            const pass = $('loginPass').value;
+
+            if (user === VALID_USER && pass === VALID_PASS) {
+                sessionStorage.setItem(AUTH_KEY, 'authenticated');
+                loginScreen.style.animation = 'fadeOut 0.4s ease forwards';
+                setTimeout(() => {
+                    loginScreen.classList.add('hidden');
+                    init();
+                }, 400);
+            } else {
+                loginError.textContent = '❌ Sai tên đăng nhập hoặc mật khẩu!';
+                const card = loginScreen.querySelector('.login-card');
+                card.classList.remove('shake');
+                card.offsetHeight;
+                card.classList.add('shake');
+            }
+        });
+
+        setTimeout(() => loginUser.focus(), 300);
+    }
+
     function init() {
         renderSidebar(); renderWelcomeChapters(); updateProgress(); bindEvents(); handleHashChange();
     }
+
+    setupLogin();
 
     function renderSidebar() {
         const completed = Editor.getCompletedChapters();
@@ -266,5 +313,4 @@
     }
 
     window.App = { deleteUserItem, openLightbox, answerQuiz };
-    init();
 })();

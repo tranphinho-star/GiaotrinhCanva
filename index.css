@@ -236,6 +236,29 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes scaleIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeOut{to{opacity:0;transform:scale(1.02)}}
+
+/* Login Screen */
+.login-screen{position:fixed;inset:0;background:var(--bg-primary);z-index:1000;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.5s ease}
+.login-screen.hidden{display:none}
+.login-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:48px 40px;width:100%;max-width:400px;text-align:center;box-shadow:var(--shadow-lg);animation:scaleIn 0.5s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.login-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(0,196,204,0.05),transparent,rgba(123,47,247,0.05),transparent);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.login-icon{font-size:4rem;margin-bottom:16px;filter:drop-shadow(0 0 20px rgba(0,196,204,0.4));animation:float 3s ease-in-out infinite;position:relative;z-index:1}
+.login-title{font-size:1.6rem;font-weight:800;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;position:relative;z-index:1}
+.login-subtitle{font-size:0.85rem;color:var(--text-muted);margin-bottom:32px;position:relative;z-index:1}
+.login-form{position:relative;z-index:1}
+.login-field{margin-bottom:18px;text-align:left}
+.login-field label{display:block;font-size:0.8rem;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+.login-field input{width:100%;padding:12px 16px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.9rem;font-family:inherit;outline:none;transition:border-color var(--transition-base),box-shadow var(--transition-base)}
+.login-field input:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px rgba(0,196,204,0.15)}
+.login-field input::placeholder{color:var(--text-muted)}
+.login-error{color:var(--accent-red);font-size:0.8rem;min-height:20px;margin-bottom:8px;transition:all var(--transition-base)}
+.login-btn{width:100%;padding:13px;background:var(--accent-gradient);border:none;border-radius:var(--radius-sm);color:white;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all var(--transition-base);letter-spacing:0.02em}
+.login-btn:hover{opacity:0.92;transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,196,204,0.3)}
+.login-btn:active{transform:translateY(0)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.login-card.shake{animation:shake 0.4s ease}
 
 /* Responsive */
 @media(max-width:768px){
