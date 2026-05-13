@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Giáo trình Canva toàn diện 15 chương - Từ cơ bản đến nâng cao. Học thiết kế báo cáo, thuyết trình, biểu đồ và AI trong Canva.">
+    <meta name="keywords" content="Canva, giáo trình, tutorial, thiết kế, báo cáo, report, presentation">
+    <title>Giáo Trình Canva | 15 Chương Từ Cơ Bản Đến Nâng Cao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🎨</span>
+                <div class="logo-text">
+                    <h1>Canva</h1>
+                    <span class="logo-subtitle">Giáo Trình 15 Chương</span>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Tìm kiếm chương..." autocomplete="off">
+                <button class="search-clear" id="searchClear" title="Xóa tìm kiếm">✕</button>
+            </div>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+            <div class="progress-info">
+                <span class="progress-label">Tiến độ học</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0/15 chương</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" title="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="topbar-title" id="topbarTitle">Giáo Trình Canva</div>
+            <div class="topbar-actions">
+                <button class="btn-icon" id="btnMarkComplete" title="Đánh dấu đã học xong chương này">⬜</button>
+            </div>
+        </header>
+
+        <div class="content-area" id="contentArea">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-hero">
+                    <div class="welcome-icon">🎨</div>
+                    <h2>Chào mừng đến với Giáo Trình Canva</h2>
+                    <p>15 chương học từ cơ bản đến nâng cao, chú trọng tạo báo cáo chuyên nghiệp với lý thuyết, bài tập và quiz tương tác</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Chương học</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">60+</span>
+                        <span class="stat-label">Bài tập</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">75+</span>
+                        <span class="stat-label">Quiz</span>
+                    </div>
+                </div>
+                <div class="welcome-chapters" id="welcomeChapters"></div>
+            </div>
+
+            <div class="chapter-view" id="chapterView" style="display:none;">
+                <div class="chapter-header">
+                    <div class="chapter-badge" id="chapterBadge">Chương 1</div>
+                    <h2 class="chapter-title" id="chapterTitle"></h2>
+                </div>
+
+                <section class="content-section">
+                    <div class="section-header">
+                        <h3><span class="section-icon">📖</span> Lý Thuyết</h3>
+                        <button class="btn-add" id="btnAddTheory"><span>➕</span> Thêm lý thuyết</button>
+                    </div>
+                    <div class="cards-grid" id="theoryCards"></div>
+                </section>
+
+                <section class="content-section">
+                    <div class="section-header">
+                        <h3><span class="section-icon">📝</span> Bài Tập</h3>
+                        <button class="btn-add" id="btnAddExercise"><span>➕</span> Thêm bài tập</button>
+                    </div>
+                    <div class="cards-grid" id="exerciseCards"></div>
+                </section>
+
+                <section class="quiz-section" id="quizSection">
+                    <div class="section-header">
+                        <h3><span class="section-icon">🧠</span> Quiz Trắc Nghiệm</h3>
+                    </div>
+                    <div id="quizCards"></div>
+                    <div class="quiz-score" id="quizScore" style="display:none;">
+                        <div class="score-num" id="scoreNum">0/0</div>
+                        <div class="score-label">Câu trả lời đúng</div>
+                        <button class="quiz-reset" id="quizReset">🔄 Làm lại Quiz</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm nội dung</h3>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <form class="modal-form" id="modalForm">
+                <div class="form-group">
+                    <label for="inputTitle">Tiêu đề <span class="required">*</span></label>
+                    <input type="text" id="inputTitle" placeholder="Nhập tiêu đề..." required>
+                </div>
+                <div class="form-group">
+                    <label for="inputContent">Nội dung <span class="required">*</span></label>
+                    <textarea id="inputContent" rows="6" placeholder="Nhập nội dung chi tiết..." required></textarea>
+                </div>
+                <div class="form-group" id="exerciseTypeGroup" style="display:none;">
+                    <label for="inputType">Loại bài tập</label>
+                    <select id="inputType">
+                        <option value="practice">🛠️ Thực hành</option>
+                        <option value="quiz">☑️ Trắc nghiệm</option>
+                        <option value="real">💰 Thực tế</option>
+                        <option value="exercise">📍 Bài tập</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modalCancel">Hủy</button>
+                    <button type="submit" class="btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="lightbox-overlay" id="lightboxOverlay">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <img id="lightboxImg" src="" alt="Zoom">
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="chapters/ch1.js"></script>
+    <script src="chapters/ch2.js"></script>
+    <script src="chapters/ch3.js"></script>
+    <script src="chapters/ch4.js"></script>
+    <script src="chapters/ch5.js"></script>
+    <script src="chapters/ch6.js"></script>
+    <script src="chapters/ch7.js"></script>
+    <script src="chapters/ch8.js"></script>
+    <script src="chapters/ch9.js"></script>
+    <script src="chapters/ch10.js"></script>
+    <script src="chapters/ch11.js"></script>
+    <script src="chapters/ch12.js"></script>
+    <script src="chapters/ch13.js"></script>
+    <script src="chapters/ch14.js"></script>
+    <script src="chapters/ch15.js"></script>
+    <script src="editor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
